@@ -1,12 +1,174 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const gear = [
+  {
+    name: "Sony α7R V",
+    category: "Cámara principal",
+    description: "Sensor full-frame de 61 MP con sistema de AF por IA. Ideal para macro y wildlife, capturando cada detalle con resolución extraordinaria.",
+    emoji: "📷",
+    video: "",
+    color: "#ff0015",
+  },
+  {
+    name: "Sony FE 90mm f/2.8 Macro G OSS",
+    category: "Objetivo macro",
+    description: "1:1 verdadero. Estabilización óptica de 4.5 pasos. El compañero perfecto para fotografía de insectos y detalles extremos.",
+    emoji: "🔬",
+    video: "",
+    color: "#ff6030",
+  },
+  {
+    name: "Sony FE 200-600mm f/5.6-6.3 G OSS",
+    category: "Teleobjetivo",
+    description: "El supertelefoto versátil para wildlife. AF ultrarrápido con seguimiento de animales y pájaros. Alcanza lo que el ojo no puede.",
+    emoji: "🦅",
+    video: "",
+    color: "#ff0015",
+  },
+  {
+    name: "Sigma 14mm f/1.8 DG HSM Art",
+    category: "Gran angular — noche",
+    description: "f/1.8 fijo de apertura máxima en 14mm. Para fotografía de Vía Láctea, cielo nocturno y composiciones de gran apertura.",
+    emoji: "🌌",
+    video: "",
+    color: "#ff3050",
+  },
+  {
+    name: "Peak Design Travel Tripod",
+    category: "Trípode",
+    description: "Carbono ligero y resistente. Compacto para el viaje, estable para la exposición larga. Ideal para noche y macro con reproducción 1:1.",
+    emoji: "🔺",
+    video: "",
+    color: "#ff0015",
+  },
+];
 ---
-<BaseLayout title="Mi equipo — Wildyoyu" description="Cámaras, objetivos y accesorios que uso" noindex={true}>
-  <section class="section">
-    <div class="container" style="max-width: 900px;">
-      <h1 class="h1" style="margin:0 0 .6rem 0;">Mi equipo</h1>
-      <p class="lead">Próximamente: listado de cámaras, objetivos, trípodes, flashes y accesorios que utilizo, con notas y ejemplos.</p>
-      <p><a href="/" style="text-decoration:underline;">← Volver al inicio</a></p>
+
+<BaseLayout title="Mi equipo — Wildyoyu" description="Cámaras, objetivos y accesorios que uso">
+
+  <section class="gear-hero section">
+    <div class="container">
+      <h1 class="h1" data-reveal>Mi equipo</h1>
+      <p class="lead" data-reveal data-reveal-delay="1">
+        El kit que me acompaña en cada salida. Macro, wildlife y cielo nocturno — cada pieza tiene su propósito.
+      </p>
     </div>
   </section>
+
+  {gear.map((item, i) => (
+    <article class={`gear-item ${i % 2 === 0 ? 'even' : 'odd'}`} id={`gear-${i}`}>
+      <div class="container gear-row">
+
+        <!-- Visual (imagen / vídeo / placeholder) -->
+        <div class="gear-visual" data-reveal={i % 2 === 0 ? 'left' : 'right'}>
+          {item.video ? (
+            <video autoplay muted loop playsinline
+                   class="gear-media"
+                   style={`--item-color: ${item.color}`}>
+              <source src={item.video} type="video/mp4" />
+            </video>
+          ) : (
+            <div class="gear-placeholder" style={`--item-color: ${item.color}`}>
+              <span class="gear-emoji">{item.emoji}</span>
+            </div>
+          )}
+        </div>
+
+        <!-- Texto -->
+        <div class="gear-text" data-reveal={i % 2 === 0 ? 'right' : 'left'} data-reveal-delay="1">
+          <span class="gear-category">{item.category}</span>
+          <h2 class="gear-name">{item.name}</h2>
+          <p class="gear-desc">{item.description}</p>
+          <div class="gear-accent" style={`background: ${item.color}`}></div>
+        </div>
+
+      </div>
+    </article>
+  ))}
+
+  <section class="section gear-cta">
+    <div class="container" style="text-align:center;">
+      <p class="lead" data-reveal>¿Tienes dudas sobre el equipo o quieres charlar de fotografía?</p>
+      <a href="/contact" class="btn btn-primary btn-xl" data-reveal data-reveal-delay="1">Escríbeme</a>
+    </div>
+  </section>
+
 </BaseLayout>
+
+<style>
+  .gear-hero { padding-bottom: 0; }
+  .gear-hero .h1 { margin-bottom: .5rem; }
+
+  /* Item alternado */
+  .gear-item {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--stroke-subtle);
+  }
+  .gear-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .gear-item.odd .gear-row {
+    direction: rtl;
+  }
+  .gear-item.odd .gear-row > * {
+    direction: ltr;
+  }
+  @media (max-width: 720px) {
+    .gear-row { grid-template-columns: 1fr; direction: ltr !important; }
+    .gear-item.odd .gear-row { direction: ltr; }
+  }
+
+  /* Visual */
+  .gear-visual { border-radius: var(--radius); overflow: hidden; }
+  .gear-placeholder {
+    aspect-ratio: 4 / 3;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at center,
+      color-mix(in oklab, var(--item-color) 18%, var(--bg1)) 0%,
+      var(--bg1) 70%);
+    border: 1px solid color-mix(in oklab, var(--item-color) 22%, transparent);
+    border-radius: var(--radius);
+  }
+  .gear-emoji {
+    font-size: clamp(4rem, 8vw, 7rem);
+    filter: drop-shadow(0 0 30px var(--item-color));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+  .gear-media {
+    width: 100%; height: auto; display: block;
+    border-radius: var(--radius);
+    border: 1px solid var(--stroke-subtle);
+  }
+
+  /* Texto */
+  .gear-category {
+    font-size: .85rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    color: var(--accent);
+    display: block; margin-bottom: .5rem;
+  }
+  .gear-name {
+    font-family: "Newsreader Variable", serif;
+    font-variation-settings: "opsz" 26;
+    font-weight: 800; font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    margin: 0 0 .75rem; line-height: 1.15;
+  }
+  .gear-desc {
+    color: var(--muted); line-height: 1.7;
+    font-size: clamp(.95rem, 1.8vw, 1.05rem);
+    margin: 0 0 1rem;
+  }
+  .gear-accent {
+    width: 48px; height: 3px; border-radius: 2px;
+  }
+
+  /* CTA final */
+  .gear-cta { padding-top: clamp(2rem, 5vw, 4rem); }
+</style>
