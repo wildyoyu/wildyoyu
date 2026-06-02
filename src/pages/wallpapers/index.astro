@@ -54,9 +54,10 @@ const brandCover = "/wallpapers/wy7.jpg";
               <a class="dl" href={data.src} download aria-label="Descargar fondo">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"
-                        fill="none" stroke="currentColor" stroke-width="2"
+                        fill="none" stroke="currentColor" stroke-width="2.2"
                         stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
+                Descargar
               </a>
             </figure>
           </article>
@@ -95,17 +96,20 @@ const brandCover = "/wallpapers/wy7.jpg";
     .card{ position:relative; display:block; border-radius:10px; overflow:hidden; border:none; box-shadow:none; margin:0; }
     .card img{ display:block; width:100%; height:auto; object-fit:cover; margin:0; padding:0; border-radius:10px; }
 
-    .dl{
-      position:absolute; right:8px; bottom:8px; display:grid; place-items:center;
-      width:34px; height:34px; border-radius:50%; border:1px solid var(--stroke);
-      background: color-mix(in oklab, var(--bg1) 76%, white 6%); color: var(--fg);
-      text-decoration:none; opacity:0; transform: translateY(3px);
-      transition: opacity .2s ease, transform .2s ease, background .2s ease, border-color .2s ease;
+    .dl {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 14px;
+      background: linear-gradient(180deg, transparent 40%, rgba(255, 0, 21, 0.55) 100%);
+      color: #fff; text-decoration: none;
+      opacity: 0; transition: opacity 0.3s ease;
+      border-radius: 10px;
+      font-weight: 800; font-size: .9rem;
+      gap: 6px;
     }
-    .card:hover .dl{ opacity:1; transform: translateY(0); }
-    .dl:hover{ background: var(--fg); color: color-mix(in oklab, var(--bg0) 92%, black); border-color: transparent; }
-    .dl svg{ width:18px; height:18px; display:block; }
-    @media (hover:none){ .dl{ opacity:1; transform:none; background: var(--fg); color: color-mix(in oklab, var(--bg0) 92%, black); } }
+    .card:hover .dl { opacity: 1; }
+    @media (hover: none) { .dl { opacity: 1; } }
+    .dl svg { width: 18px; height: 18px; display: block; }
 
     /* Carpeta (folder card) */
     .folder-card{
