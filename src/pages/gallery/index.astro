@@ -78,6 +78,9 @@ const tabs = [
                         decoding="async"
                         fetchpriority={prio}
                       />
+                      <div class="overlay" aria-hidden="true">
+                        <span class="overlay-title">{it.title}</span>
+                      </div>
                     </button>
                   </article>
                 );
@@ -90,48 +93,60 @@ const tabs = [
   </section>
 
   <style>
-    /* Mostrar/ocultar paneles de pestañas */
-    .panel{ display:none; }
-    .panel.is-active{ display:block; }
+  .panel { display: none; }
+  .panel.is-active { display: block; }
 
-    /* ===== Masonry estilo Pinterest =====
-       - 3 columnas en móvil
-       - 5 en escritorio
-       - separación mínima (2px)
-    */
-    .masonry{
-      column-count: 2;   /* phones */
-      column-gap: 14px;
-      padding: 4px;      /* margen lateral suave */
-    }
-    @media (min-width: 900px){ .masonry{ column-count: 4; } }
-    @media (min-width: 1200px){ .masonry{ column-count: 3; } }
+  .masonry {
+    column-count: 2;
+    column-gap: 10px;
+    padding: 4px;
+  }
+  @media (min-width: 900px)  { .masonry { column-count: 4; } }
+  @media (min-width: 1200px) { .masonry { column-count: 3; } }
 
-    .pin{
-      break-inside: avoid;
-      margin-bottom: 8px;         /* espacio vertical mínimo */
-    }
+  .pin {
+    break-inside: avoid;
+    margin-bottom: 10px;
+  }
 
-    /* Tarjeta clicable con radio y sin forzar aspect-ratio */
-    .card{
-      display:block;
-      width:100%;
-      padding:0; margin:0; border:0; cursor:pointer;
-      background:none;
-      border-radius: 12px;
-      overflow:hidden;
-      box-shadow: none;           /* limpio; añade si quieres más relieve */
-      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  .card {
+    display: block; width: 100%; padding: 0; margin: 0;
+    border: 0; cursor: pointer; background: none;
+    border-radius: var(--radius-sm); overflow: hidden;
+    position: relative;
+    transition: transform 0.4s var(--ease-apple), box-shadow 0.4s var(--ease-apple);
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md), 0 0 0 1px var(--stroke);
     }
-    .card:hover{ transform: translateY(-1px); filter: saturate(1.03) contrast(1.02); }
+    .card:hover .overlay { opacity: 1; }
+    .card:hover img { transform: scale(1.04); filter: brightness(0.75); }
+  }
 
-    .card img{
-      display:block;
-      width:100%;
-      height:auto;                 /* altura natural → masonry real */
-      object-fit: cover;
-    }
-  </style>
+  .card img {
+    display: block; width: 100%; height: auto;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease-apple), filter 0.4s ease;
+  }
+
+  /* Overlay con nombre */
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end;
+    padding: 12px;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .overlay-title {
+    color: #fff; font-weight: 700; font-size: .9rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    line-height: 1.2;
+  }
+</style>
 
   <script is:inline>
     const ids = ['wildlife','macro','night'];
