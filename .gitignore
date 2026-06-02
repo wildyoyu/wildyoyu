@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# nested copy artifact (locked .git from iCloud source)
+portfolio-wildyoyu/
