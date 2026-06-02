@@ -5,22 +5,31 @@
 /* =========================
    Tema PRO: tokens & base
    ========================= */
-:root{
-  /* Paleta cinematográfica (noche fría) */
-  --bg0: #060a0d;      /* fondo base profundo */
-  --bg1: #0d1b1e;      /* superficies (vidrio) */
-  --fg:  #e8ecee;      /* texto principal */
-  --muted:#9bb0b7;     /* texto secundario */
-  --accent:#88c9f5;    /* acento (azul suave) */
-  --stroke: color-mix(in oklab, var(--accent) 28%, transparent);
+:root {
+  /* Paleta wildyoyu v2 — rojo marca */
+  --bg0:    #080808;
+  --bg1:    #111111;
+  --bg2:    #181818;
+  --fg:     #f0f0f0;
+  --muted:  #888888;
+  --accent: #ff0015;
+  --accent-dark: #cc0010;
+  --accent-glow: color-mix(in oklab, #ff0015 30%, transparent);
+  --stroke: color-mix(in oklab, #ff0015 15%, transparent);
+  --stroke-subtle: rgba(255, 255, 255, 0.07);
 
-  --maxw: 1160px;
-  --radius: 22px;
-  --radius-sm: 14px;
-  --shadow-lg: 0 30px 90px rgba(0,0,0,.45);
-  --shadow-md: 0 12px 40px rgba(0,0,0,.28);
+  --maxw: 1200px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-lg: 0 32px 96px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-red: 0 20px 60px color-mix(in oklab, #ff0015 22%, transparent);
 
   --nav-h: 64px;
+
+  /* Easing Apple */
+  --ease-apple: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Reset suave */
@@ -40,13 +49,13 @@ html{
 body{ min-height:100dvh; overscroll-behavior-y: contain; }
 
 /* Wallpaper fijo a pantalla completa (profundidad con halos) */
-body::before{
-  content:"";
+body::before {
+  content: "";
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(1200px 800px at 80% -20%, rgba(32,70,92,.25), transparent 70%),
-    radial-gradient(800px 600px at 10% 90%, rgba(105,180,155,.22), transparent 70%),
-    linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 90%);
+    radial-gradient(900px 700px at 75% -10%, rgba(255, 0, 21, 0.07), transparent 70%),
+    radial-gradient(600px 500px at 5% 95%,  rgba(255, 0, 21, 0.05), transparent 70%),
+    linear-gradient(180deg, var(--bg0) 0%, #0c0c0c 100%);
 }
 
 /* Accesibilidad de movimiento reducido */
@@ -120,10 +129,15 @@ a:hover{ text-decoration: underline; text-underline-offset: 6px; }
 }
 .btn:hover{ transform: translateY(-1px); }
 .btn:active{ transform: none; box-shadow: none; }
-.btn-primary{
-  background: color-mix(in oklab, var(--fg) 72%, transparent);
-  color: color-mix(in oklab, var(--bg0) 92%, black 0%);
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
   border-color: transparent;
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--accent) 45%, transparent);
 }
 .btn-outline{ background: transparent; color: var(--fg); }
 .btn-sm{ padding:.6rem .9rem; font-weight:700; font-size:.95rem; }
@@ -161,10 +175,11 @@ a:hover{ text-decoration: underline; text-underline-offset: 6px; }
   background: color-mix(in oklab, var(--bg1) 76%, white 6%);
   font-weight:800; letter-spacing:.2px;
 }
-.tab.is-active{
-  background: var(--fg);
-  color: color-mix(in oklab, var(--bg0) 92%, black 0%);
+.tab.is-active {
+  background: var(--accent);
+  color: #fff;
   border-color: transparent;
+  box-shadow: 0 4px 16px color-mix(in oklab, var(--accent) 40%, transparent);
 }
 
 /* Hero/parallax opt-in */
@@ -198,4 +213,37 @@ a:hover{ text-decoration: underline; text-underline-offset: 6px; }
   height:100% !important;
   object-fit:cover !important;
   object-position:center !important;
+}
+
+/* ===== Scroll-reveal Apple ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s var(--ease-apple), transform 0.55s var(--ease-apple);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="left"] { transform: translateX(-28px); }
+[data-reveal="right"] { transform: translateX(28px); }
+[data-reveal="scale"] { transform: scale(0.95); }
+[data-reveal="left"].is-visible,
+[data-reveal="right"].is-visible,
+[data-reveal="scale"].is-visible {
+  transform: none;
+}
+
+/* Stagger delays para grupos */
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
