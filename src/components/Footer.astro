@@ -1,77 +1,104 @@
 ---
-/** Ajusta tus URLs si tus @ no son "wildyoyu" */
 const instagramUrl = 'https://instagram.com/wildyoyu';
 const tiktokUrl    = 'https://www.tiktok.com/@wildyoyu_';
 ---
 <footer class="site-footer">
-  <div class="container foot">
-    <p class="brand">© {new Date().getFullYear()} <strong>wildyoyu</strong> · Macro & Wildlife</p>
+  <!-- Línea superior con gradiente rojo -->
+  <div class="footer-line" aria-hidden="true"></div>
 
-    <nav class="links" aria-label="Enlaces de pie de página">
+  <div class="container foot">
+
+    <!-- Logo + copyright -->
+    <div class="foot-brand">
+      <a href="/" aria-label="Wildyoyu inicio">
+        <img src="/logo.svg" alt="Wildyoyu" height="28" loading="lazy" />
+      </a>
+      <p class="copy">© {new Date().getFullYear()} wildyoyu · Macro & Wildlife</p>
+    </div>
+
+    <!-- Links -->
+    <nav class="foot-links" aria-label="Pie de página">
       <a href="/gallery">Galería</a>
-      <span class="dot" aria-hidden="true">·</span>
+      <a href="/wallpapers">Fondos</a>
+      <a href="/calendar">Calendario</a>
+      <a href="/equipo">Mi equipo</a>
       <a href="/contact">Contacto</a>
-      <span class="dot" aria-hidden="true">·</span>
-      <a href="/equipo" title="Mi equipo de trabajo">Mi equipo</a>
-      <span class="dot" aria-hidden="true">·</span>
-      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <a href="https://wildyoyu.com/tienda/" target="_blank" rel="noopener" class="foot-tienda">Tienda</a>
+    </nav>
+
+    <!-- RRSS -->
+    <div class="foot-social">
+      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="soc-btn">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
           <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/>
           <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>
         </svg>
-        <span class="sr">Instagram</span>
       </a>
-      <a href={tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <a href={tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="soc-btn">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M14.5 3c.5 2.3 1.9 3.9 4.3 4.3v3.1c-1.7-.1-3.2-.7-4.3-1.6v5.7a6.6 6.6 0 11-6.6-6.6c.6 0 1.2.1 1.8.3v3.2a3.5 3.5 0 00-1.8-.5 3.4 3.4 0 103.4 3.4V3h3.2Z"/>
         </svg>
-        <span class="sr">TikTok</span>
       </a>
-    </nav>
+    </div>
+
   </div>
-
-  <style>
-    .site-footer{
-      border-top:1px solid rgba(255,255,255,.08);
-      padding-block:28px;
-      margin-top:40px;
-      background: rgba(255,255,255,.035);
-    }
-    .foot{
-      display:flex; justify-content:space-between; align-items:center; gap:12px;
-      flex-wrap:wrap;
-    }
-    .brand{ margin:0; font-size:.95rem; opacity:.9; }
-    .links{
-      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-    }
-    .links a{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:.35rem .6rem; border-radius:999px;
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.03);
-      text-decoration:none;
-      transition: background .15s ease, border-color .15s ease, transform .15s ease;
-    }
-    .links a:hover{
-      background:rgba(255,255,255,.06);
-      border-color:rgba(255,255,255,.14);
-      transform: translateY(-1px);
-    }
-    .links svg{
-      width:20px; height:20px; display:block;
-    }
-    .dot{ opacity:.35; }
-    @media (max-width:520px){
-      .dot{ display:none; }
-      .links{ gap:8px; }
-    }
-
-    /* Texto solo para lectores de pantalla */
-    .sr{
-      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
-    }
-  </style>
 </footer>
+
+<style>
+  .footer-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  }
+  .site-footer {
+    padding-block: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem; flex-wrap: wrap;
+    padding-top: 1.5rem;
+  }
+  .foot-brand {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .foot-brand img { height: 28px; width: auto; opacity: 0.85; }
+  .copy { margin: 0; font-size: .88rem; color: var(--muted); }
+
+  .foot-links {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .foot-links a {
+    padding: .3rem .7rem; border-radius: 999px;
+    border: 1px solid var(--stroke-subtle);
+    background: rgba(255,255,255,0.03);
+    font-size: .9rem; text-decoration: none; color: var(--muted);
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .foot-links a:hover {
+    color: var(--fg); background: rgba(255,255,255,0.06);
+    border-color: var(--stroke);
+    text-decoration: none;
+  }
+  .foot-tienda { color: var(--accent) !important; font-weight: 700; }
+  .foot-tienda:hover { background: rgba(255, 0, 21, 0.08) !important; }
+
+  .foot-social { display: flex; gap: 8px; }
+  .soc-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--stroke-subtle);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    transition: color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-spring);
+  }
+  .soc-btn:hover {
+    color: var(--accent); background: rgba(255, 0, 21, 0.08);
+    transform: translateY(-2px);
+  }
+  .soc-btn svg { width: 18px; height: 18px; }
+
+  @media (max-width: 640px) {
+    .foot { flex-direction: column; align-items: flex-start; }
+  }
+</style>
