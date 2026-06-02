@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const all = await getCollection("shots");
+
+function itemsBy(cat) {
+  return all
+    .filter((e) => (e.data.category || "").toLowerCase() === cat)
+    .sort((a, b) => new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime())
+    .map((e) => ({
+      slug: e.slug,
+      src: e.data.src,
+      srcs: e.data.srcs || [],
+      alt: e.data.alt,
+      title: e.data.title,
+      w: e.data.w, h: e.data.h
+    }));
+}
+
+const tabs = [
+  { id: "wildlife", title: "Wildlife",      items: itemsBy("wildlife") },
+  { id: "macro",    title: "Macro space",   items: itemsBy("macro") },
+  { id: "night",    title: "Night moments", items: itemsBy("night") },
+];
+---
+<BaseLayout title="Galería — Wildyoyu" description="Wildlife, Macro y Night">
+  <section class="section">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        {tabs.map((t, i) => (
+          <button
+            class={`tab${i===0?' is-active':''}`}
+            data-tab={t.id}
+            aria-selected={i===0?'true':'false'}
+            aria-controls={`panel-${t.id}`}
+            id={`tab-${t.id}`}
+            type="button">
+            {t.title}
+          </button>
+        ))}
+      </div>
+
+      {tabs.map((t, i) => (
+        <div
+          id={`panel-${t.id}`}
+          class={`panel${i===0?' is-active':''}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${t.id}`}
+          data-cat={t.id}
+          data-items={JSON.stringify(t.items)}
+        >
+          {t.items.length === 0 ? (
+            <p class="lead">Aún no hay fotos en {t.title.toLowerCase()}.</p>
+          ) : (
+            <div class="masonry">
+              {t.items.map((it, idx) => {
+                const eager = idx === 0 ? 'eager' : 'lazy';
+                const prio  = idx < 3 ? 'high' : 'auto';
+                return (
+                  <article class="pin">
+                    <button
+                      class="lb-trigger card"
+                      type="button"
+                      data-idx={idx}
+                      data-slug={it.slug}
+                      data-src={it.src}
+                      data-alt={it.alt}
+                      data-title={it.title}
+                      aria-label={`Abrir ${it.title}`}
+                    >
+                      <img
+                        src={it.src}
+                        alt={it.alt}
+                        width={it.w}
+                        height={it.h}
+                        loading={eager}
+                        decoding="async"
+                        fetchpriority={prio}
+                      />
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <style>
+    /* Mostrar/ocultar paneles de pestañas */
+    .panel{ display:none; }
+    .panel.is-active{ display:block; }
+
+    /* ===== Masonry estilo Pinterest =====
+       - 3 columnas en móvil
+       - 5 en escritorio
+       - separación mínima (2px)
+    */
+    .masonry{
+      column-count: 2;   /* phones */
+      column-gap: 14px;
+      padding: 4px;      /* margen lateral suave */
+    }
+    @media (min-width: 900px){ .masonry{ column-count: 4; } }
+    @media (min-width: 1200px){ .masonry{ column-count: 3; } }
+
+    .pin{
+      break-inside: avoid;
+      margin-bottom: 8px;         /* espacio vertical mínimo */
+    }
+
+    /* Tarjeta clicable con radio y sin forzar aspect-ratio */
+    .card{
+      display:block;
+      width:100%;
+      padding:0; margin:0; border:0; cursor:pointer;
+      background:none;
+      border-radius: 12px;
+      overflow:hidden;
+      box-shadow: none;           /* limpio; añade si quieres más relieve */
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .card:hover{ transform: translateY(-1px); filter: saturate(1.03) contrast(1.02); }
+
+    .card img{
+      display:block;
+      width:100%;
+      height:auto;                 /* altura natural → masonry real */
+      object-fit: cover;
+    }
+  </style>
+
+  <script is:inline>
+    const ids = ['wildlife','macro','night'];
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = ids.map(id => document.getElementById('panel-'+id));
+    function activate(id){
+      tabs.forEach(b=>{
+        const on = b.dataset.tab===id;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(p => p?.classList.toggle('is-active', p.id==='panel-'+id));
+      history.replaceState(null,'','#'+id);
+    }
+    const init = (location.hash.replace('#','')||'').split(':')[0];
+    activate(ids.includes(init)?init:ids[0]);
+    tabs.forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+  </script>
+</BaseLayout>
