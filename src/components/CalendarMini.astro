@@ -32,15 +32,20 @@ const next = astroEvents
 </section>
 
 <style>
-  .mini-card{
-    display:block; padding:16px 18px; border-radius: var(--radius);
+  .mini-card {
+    display: block; padding: 20px 22px; border-radius: var(--radius);
     text-decoration: none;
-    border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--stroke));
-    background: linear-gradient(180deg, color-mix(in oklab, var(--bg1) 40%, var(--accent) 22%), color-mix(in oklab, var(--bg1) 64%, black 10%));
-    box-shadow: var(--shadow-md);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+    background: linear-gradient(135deg,
+      color-mix(in oklab, var(--bg1) 50%, var(--accent) 12%) 0%,
+      var(--bg1) 100%);
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: transform 0.35s var(--ease-apple), box-shadow 0.35s ease;
   }
-  .mini-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .mini-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), 0 0 40px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
 
   .mini-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
   .mini-title{
@@ -50,12 +55,10 @@ const next = astroEvents
     font-weight: 900; letter-spacing:.2px;
     font-size: clamp(1.05rem, 2.2vw, 1.25rem);
   }
-  .mini-cta{
-    font-weight:800; padding:.35rem .7rem; border-radius: 999px;
-    border:1px solid color-mix(in oklab, var(--accent) 55%, var(--stroke));
-    background: color-mix(in oklab, var(--fg) 80%, transparent);
-    color: color-mix(in oklab, var(--bg0) 92%, black 0%);
-    white-space: nowrap;
+  .mini-cta {
+    font-weight: 800; padding: .35rem .8rem; border-radius: 999px;
+    background: var(--accent); color: #fff; white-space: nowrap;
+    font-size: .88rem;
   }
 
   @media (max-width: 520px){
