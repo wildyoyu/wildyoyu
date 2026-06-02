@@ -3,101 +3,203 @@ const pathname = Astro.url?.pathname ?? '/';
 const isActive = (href: string) => pathname.startsWith(href);
 ---
 
-<header class="site-nav">
+<header class="site-nav" id="site-nav">
   <div class="container nav-row">
-    <a href="/" class="brand">wildyoyu</a>
 
+    <!-- Logo -->
+    <a href="/" class="brand-logo" aria-label="Wildyoyu — inicio">
+      <img src="/logo.svg" alt="Wildyoyu" width="120" height="40" loading="eager" />
+    </a>
+
+    <!-- Nav desktop -->
     <nav class="links" aria-label="Principal">
       <details class="dropdown">
         <summary class="drop-btn">Explorar</summary>
         <div class="drop-menu">
-          <a href="/calendar" aria-current={isActive('/calendar') ? 'page' : undefined}>📅 Calendario astronómico</a>
+          <a href="/calendar"   aria-current={isActive('/calendar')   ? 'page' : undefined}>📅 Calendario</a>
           <a href="/wallpapers" aria-current={isActive('/wallpapers') ? 'page' : undefined}>🖼️ Fondos de pantalla</a>
-          <a href="/gallery" aria-current={isActive('/gallery') ? 'page' : undefined}>📸 Galería</a>
+          <a href="/gallery"    aria-current={isActive('/gallery')    ? 'page' : undefined}>📸 Galería</a>
+          <a href="/equipo"     aria-current={isActive('/equipo')     ? 'page' : undefined}>📷 Mi equipo</a>
         </div>
       </details>
+
+      <a href="https://wildyoyu.com/tienda/" class="btn-tienda" target="_blank" rel="noopener">
+        Tienda
+      </a>
 
       <a href="/contact" aria-current={isActive('/contact') ? 'page' : undefined} class="btn-contact">
         Contacto
       </a>
     </nav>
+
+    <!-- Hamburger mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav>
+      <a href="/"           class="mob-link">Inicio</a>
+      <a href="/gallery"    class="mob-link">Galería</a>
+      <a href="/wallpapers" class="mob-link">Fondos</a>
+      <a href="/calendar"   class="mob-link">Calendario</a>
+      <a href="/equipo"     class="mob-link">Mi equipo</a>
+      <a href="/contact"    class="mob-link">Contacto</a>
+      <a href="https://wildyoyu.com/tienda/" class="mob-link mob-tienda" target="_blank" rel="noopener">🛍️ Tienda</a>
+    </nav>
   </div>
 </header>
 
 <style>
-  .site-nav{
-    position:sticky; top:0; z-index:50;
-    background: color-mix(in oklab, var(--bg1) 82%, white 4%);
-    border-bottom:1px solid var(--stroke);
-    box-shadow: var(--shadow-sm);
-    backdrop-filter: blur(10px);
+  .site-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8, 8, 8, 0.88);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: border-color 0.3s var(--ease-apple);
   }
-  .nav-row{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 0.8rem 0;
+  .site-nav.scrolled {
+    border-bottom-color: var(--accent);
   }
-  .brand{
-    font-weight:900; font-family:"Newsreader Variable", serif;
-    font-variation-settings:"opsz" 22;
-    font-size:1.4rem; color:var(--fg); text-decoration:none;
+  .nav-row {
+    display: flex; align-items: center; justify-content: space-between;
+    height: var(--nav-h);
   }
+  .brand-logo img {
+    height: 36px; width: auto; display: block;
+    transition: opacity 0.2s ease;
+  }
+  .brand-logo:hover img { opacity: 0.8; }
 
-  .links{
-    display:flex; align-items:center; gap:18px;
-  }
+  .links { display: flex; align-items: center; gap: 14px; }
 
-  /* --- Desplegable --- */
-  .dropdown{ position:relative; }
-  .drop-btn{
-    cursor:pointer; font-weight:800;
-    border:1px solid var(--stroke);
-    border-radius:999px;
-    padding:.45rem .9rem;
-    background: color-mix(in oklab, var(--fg) 78%, transparent);
-    color: color-mix(in oklab, var(--bg0) 90%, black 0%);
-    list-style:none;
-    user-select:none;
-    transition: background .2s ease, color .2s ease;
+  /* Dropdown */
+  .dropdown { position: relative; }
+  .drop-btn {
+    cursor: pointer; font-weight: 700; list-style: none;
+    border: 1px solid var(--stroke-subtle);
+    border-radius: 999px; padding: .45rem .9rem;
+    background: rgba(255,255,255,0.04);
+    color: var(--fg);
+    user-select: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
   }
-  .drop-btn:hover{ background: var(--fg); color:var(--bg0); }
+  .drop-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--stroke); }
+  summary::-webkit-details-marker { display: none; }
 
-  .drop-menu{
-    position:absolute; top:110%; left:0;
-    display:flex; flex-direction:column;
-    background: color-mix(in oklab, var(--bg1) 85%, white 5%);
-    border:1px solid var(--stroke);
-    border-radius:12px;
-    padding:.5rem 0;
+  .drop-menu {
+    position: absolute; top: calc(100% + 8px); left: 0;
+    display: flex; flex-direction: column;
+    background: color-mix(in oklab, var(--bg1) 92%, white 4%);
+    border: 1px solid var(--stroke-subtle);
+    border-radius: 14px; padding: .5rem 0;
     box-shadow: var(--shadow-lg);
-    min-width:210px;
+    min-width: 200px;
+    animation: dropIn 0.2s var(--ease-apple);
   }
-  .drop-menu a{
-    text-decoration:none;
-    color:var(--fg);
-    padding:.5rem 1rem;
-    font-weight:600;
-    display:flex; align-items:center; gap:8px;
-    transition: background .15s ease;
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
   }
-  .drop-menu a:hover{ background: color-mix(in oklab, var(--fg) 8%, transparent); }
+  .drop-menu a {
+    text-decoration: none; color: var(--fg);
+    padding: .5rem 1rem; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .drop-menu a:hover {
+    background: rgba(255, 0, 21, 0.08);
+    color: var(--accent);
+  }
 
-  details[open] > summary::after{ transform: rotate(180deg); }
-  summary::-webkit-details-marker{ display:none; }
-
-  /* --- Botón de contacto --- */
-  .btn-contact{
-    font-weight:700;
-    border:1px solid var(--stroke);
-    border-radius:999px;
-    padding:.45rem 1.1rem;
-    background: color-mix(in oklab, var(--bg1) 80%, white 4%);
-    color:var(--fg);
-    text-decoration:none;
-    transition: background .2s ease, transform .2s ease;
+  /* Botón Tienda — rojo primario */
+  .btn-tienda {
+    font-weight: 800; letter-spacing: .2px;
+    border-radius: 999px; padding: .45rem 1.1rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 4px 16px color-mix(in oklab, var(--accent) 38%, transparent);
+    transition: background 0.2s ease, transform 0.2s var(--ease-apple), box-shadow 0.2s ease;
   }
-  .btn-contact:hover{
-    background: color-mix(in oklab, var(--fg) 70%, transparent);
-    color: color-mix(in oklab, var(--bg0) 92%, black 0%);
+  .btn-tienda:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 48%, transparent);
+    text-decoration: none;
+  }
+
+  /* Botón Contacto */
+  .btn-contact {
+    font-weight: 700;
+    border: 1px solid var(--stroke-subtle);
+    border-radius: 999px; padding: .45rem 1.1rem;
+    background: rgba(255,255,255,0.04);
+    color: var(--fg); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .btn-contact:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--stroke);
     transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 6px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--fg); border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none; flex-direction: column;
+    background: rgba(8, 8, 8, 0.98);
+    padding: 1rem 0 1.5rem;
+    border-top: 1px solid var(--stroke-subtle);
+  }
+  .mobile-menu.open { display: flex; }
+  .mob-link {
+    padding: .75rem 1.5rem; font-weight: 700;
+    color: var(--fg); text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .mob-link:hover { color: var(--accent); background: rgba(255, 0, 21, 0.06); }
+  .mob-tienda { color: var(--accent); font-weight: 800; }
+
+  @media (max-width: 720px) {
+    .links { display: none; }
+    .hamburger { display: flex; }
   }
 </style>
+
+<script is:inline>
+  /* Borde rojo al scroll */
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  /* Hamburger */
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => {
+    const open = ham.classList.toggle('open');
+    mob.classList.toggle('open', open);
+    ham.setAttribute('aria-expanded', open);
+    mob.setAttribute('aria-hidden', !open);
+  });
+</script>
